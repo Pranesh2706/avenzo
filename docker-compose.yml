@@ -1,0 +1,20 @@
+# Local PostgreSQL for development. Start it with: npm run db:up
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: avenzo
+      POSTGRES_PASSWORD: avenzo
+      POSTGRES_DB: avenzo
+    ports:
+      - '5432:5432'
+    volumes:
+      - avenzo-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U avenzo']
+      interval: 5s
+      retries: 10
+
+volumes:
+  avenzo-db:

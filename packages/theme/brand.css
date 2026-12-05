@@ -1,0 +1,40 @@
+/*
+ * Avenzo brand tokens shared by both apps.
+ * Each app imports this file, then adds its own design system on top
+ * (storefront: editorial warmth, admin: quiet precision).
+ * Palette: aubergine + marigold, chosen for a multi-category marketplace.
+ */
+@theme {
+  /* Aubergine: premium and calm, works for fashion, electronics and jewellery alike. */
+  --color-brand-50: #f7f2fb;
+  --color-brand-100: #eee3f6;
+  --color-brand-200: #dcc6ec;
+  --color-brand-300: #c09ddc;
+  --color-brand-400: #a072c7;
+  --color-brand-500: #8250ad;
+  --color-brand-600: #6a3a93;
+  --color-brand-700: #572e78;
+  --color-brand-800: #462660;
+  --color-brand-900: #301943;
+  --color-brand-950: #1e0e2c;
+
+  /* Marigold: warm, festive accent for offers, ratings and highlights. */
+  --color-accent-50: #fff8eb;
+  --color-accent-100: #feeccb;
+  --color-accent-200: #fdd88f;
+  --color-accent-300: #fcc055;
+  --color-accent-400: #faa82c;
+  --color-accent-500: #f08a12;
+  --color-accent-600: #d4690c;
+  --color-accent-700: #b04b0e;
+
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-info: #1d4ed8;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}

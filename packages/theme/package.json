@@ -1,0 +1,9 @@
+{
+  "name": "@avenzo/theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Avenzo brand tokens for Tailwind CSS v4, shared by the storefront and admin",
+  "exports": {
+    "./brand.css": "./brand.css"
+  }
+}

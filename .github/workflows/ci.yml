@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: avenzo
+          POSTGRES_PASSWORD: avenzo
+          POSTGRES_DB: avenzo
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U avenzo" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://avenzo:avenzo@localhost:5432/avenzo?schema=public
+      SEED_OWNER_PASSWORD: CiOnlyPassword123
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Apply migrations and seed
+        run: |
+          npm run db:deploy -w @avenzo/api
+          npm run db:seed
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

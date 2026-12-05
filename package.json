@@ -1,0 +1,46 @@
+{
+  "name": "avenzo",
+  "type": "module",
+  "private": true,
+  "description": "Avenzo: premium e-commerce storefront and CRM admin panel",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "postinstall": "node scripts/setup.mjs",
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently -n api,store,admin -c blue,green,magenta \"npm run dev -w @avenzo/api\" \"npm run dev -w @avenzo/storefront\" \"npm run dev -w @avenzo/admin\"",
+    "build": "npm run build -w @avenzo/shared && npm run build -w @avenzo/api -w @avenzo/storefront -w @avenzo/admin",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "npm run test --workspaces --if-present",
+    "db:up": "docker compose up -d db",
+    "db:migrate": "npm run db:migrate -w @avenzo/api",
+    "db:seed": "npm run db:seed -w @avenzo/api",
+    "db:studio": "npm run db:studio -w @avenzo/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.1.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.6.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "overrides": {
+    "effect": "^3.22.6"
+  },
+  "allowScripts": {
+    "@prisma/engines": true,
+    "prisma": true,
+    "argon2": true,
+    "esbuild": true
+  }
+}

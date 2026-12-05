@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+@import '@avenzo/theme/brand.css';
+
+/* Storefront design system: "Editorial warmth", tuned for a multi-category store */
+@theme {
+  --color-canvas: #faf8f6;
+  --color-surface: #ffffff;
+  --color-ink: #1b1622;
+  --color-muted: #6e6675;
+  --color-line: #ebe6ee;
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-slow-zoom: slow-zoom 9s var(--ease-out-soft) both;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes slow-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08);
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply bg-canvas text-ink antialiased;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+  ::selection {
+    @apply bg-brand-600 text-canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
